@@ -21,17 +21,27 @@ Repositório de apoio ao workshop para times de negócio do setor de energia el�
 
 **Finalidade:** Guia prático passo a passo para times de negócio explorarem as ferramentas da plataforma Databricks usando o dataset de energia disponível na pasta `dados/`.
 
+### Configuração inicial
+
+No início do notebook, preencha as variáveis com o seu ambiente:
+
+| Variável | Exemplo | Descrição |
+|---|---|---|
+| `nome_catalogo` | `seu_catalogo` | Catálogo do Unity Catalog (já criado) |
+| `nome_schema` | `seu_schema` | Schema do Unity Catalog (já criado) |
+| `seu_prefixo` | `carol` | Prefixo das tabelas, sem `_` no final (o `_` é adicionado automaticamente, ex.: `carol_clientes`) |
+
 ### Módulos do workshop
 
 | # | Módulo | O que você faz |
 |---|---|---|
-| 1 | **Upload de Arquivos** | Fazer upload dos CSVs e criar tabelas no Unity Catalog via interface gráfica |
+| 1 | **Upload de Arquivos** | Fazer upload dos CSVs da pasta `dados/` e criar tabelas no Unity Catalog via interface gráfica, nomeando-as com o prefixo |
 | 2 | **Unity Catalog** | Navegar na hierarquia catálogo → schema → tabela e explorar lineage |
 | 3 | **SQL + AI Functions** | Escrever queries de negócio e usar `ai_gen` / `ai_classify` dentro do SQL |
-| 4 | **Lakeflow Designer** | Construir pipeline visual de dados (join, filtro, agregação, transformação) |
-| 5 | **Genie Spaces** | Fazer perguntas sobre os dados em linguagem natural (modo padrão e modo Agent) |
-| 6 | **Databricks One** | Visão geral da plataforma integrada |
-| 7 | **AI/BI Dashboards** | Criar dashboards e gráficos usando linguagem natural |
+| 4 | **Lakeflow Designer** | Montar um pipeline visual com um prompt para o Genie Code (passo a passo manual opcional) |
+| 5 | **Genie Agents** | Criar um Genie Agent com nome, descrição e instruções, e fazer perguntas em linguagem natural |
+| 6 | **Genie One** | Visão geral da experiência e exercícios: agendar um relatório diário às 8h e gerar um relatório executivo no canvas |
+| 7 | **AI/BI Dashboards** | Criar gráficos um a um (opcional) e um dashboard completo a partir de um prompt |
 
 ### Queries SQL de exemplo incluídas
 
@@ -46,6 +56,7 @@ Repositório de apoio ao workshop para times de negócio do setor de energia el�
 | 7 | Equipamentos ativos sem manutenção há mais de 1 ano |
 | 8 | `ai_gen` — resumo executivo de cada cliente gerado por IA |
 | 9 | `ai_classify` — prioridade de manutenção classificada por IA |
+
 ---
 
 ## Pasta `dados/`
