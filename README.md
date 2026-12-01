@@ -1,6 +1,6 @@
 # databricks-genie-lakeflow-ai-bi-workshop
 
-Repositório de apoio ao workshop para times de negócio do setor de energia elétrica. O material cobre desde a geração de dados sintéticos até a construção de pipelines visuais, dashboards e consultas em linguagem natural.
+Repositório de apoio ao workshop para times de negócio do setor de energia elétrica. O material cobre desde a ingestão de dados sintéticos até a construção de pipelines visuais, dashboards e consultas em linguagem natural.
 
 ---
 
@@ -8,8 +8,7 @@ Repositório de apoio ao workshop para times de negócio do setor de energia el�
 
 ```
 .
-├── notebook1_gerar_dataset.ipynb   # Gera e publica o dataset sintético
-├── notebook2_guia_workshop.ipynb   # Guia passo a passo do workshop
+├── notebook1_guia_workshop.ipynb   # Guia passo a passo do workshop
 └── dados/
     ├── clientes.csv                # Cadastro de clientes
     ├── consumo.csv                 # Histórico mensal de consumo
@@ -18,50 +17,16 @@ Repositório de apoio ao workshop para times de negócio do setor de energia el�
 
 ---
 
-## Notebook 1 — `notebook1_gerar_dataset.ipynb`
+## Notebook 1 — `notebook1_guia_workshop.ipynb`
 
-**Finalidade:** Gera um dataset sintético e realístico de uma distribuidora de energia elétrica com 200 clientes e publica os dados no Databricks Unity Catalog.
-
-### O que o notebook faz
-
-| Passo | Descrição |
-|---|---|
-| 1 | Configura parâmetros via widgets (catálogo, schema, prefixo e caminho do volume) |
-| 2 | Importa bibliotecas Python (`pandas`, `numpy`, `pyspark`) |
-| 3 | Cria o schema e o volume no Unity Catalog |
-| 4 | Gera os dados das três tabelas com regras de negócio realísticas |
-| 5 | Salva as tabelas no formato Delta no Unity Catalog |
-| 6 | Exporta os arquivos CSV para o Volume configurado |
-| 7 | Exibe um resumo final com nome das tabelas, caminhos e quantidade de linhas |
-
-### Parâmetros obrigatórios (widgets)
-
-| Widget | Exemplo | Descrição |
-|---|---|---|
-| `nome_catalogo` | `main` | Catálogo do Unity Catalog |
-| `nome_schema` | `workshop_energia` | Schema onde as tabelas serão criadas |
-| `seu_prefixo` | `carol_` | Prefixo único para evitar conflito entre participantes |
-| `caminho_volume` | `/Volumes/main/workshop_energia/arquivos/` | Caminho do Volume para salvar os CSVs |
-
-### Características dos dados gerados
-
-- **200 clientes** divididos entre Residencial (55%), Comercial (30%) e Industrial (15%)
-- Distribuídos em **20 cidades brasileiras**
-- **Histórico de consumo** com sazonalidade (verão = maior consumo) e tarifas diferenciadas por tensão
-- **Equipamentos** com variação de quantidade por porte do cliente (1 para residencial, até 5 para industrial)
-
----
-
-## Notebook 2 — `notebook2_guia_workshop.ipynb`
-
-**Finalidade:** Guia prático passo a passo para times de negócio explorarem as ferramentas da plataforma Databricks usando o dataset de energia gerado no Notebook 1.
+**Finalidade:** Guia prático passo a passo para times de negócio explorarem as ferramentas da plataforma Databricks usando o dataset de energia disponível na pasta `dados/`.
 
 ### Módulos do workshop
 
 | # | Módulo | O que você faz |
 |---|---|---|
 | 1 | **Upload de Arquivos** | Fazer upload dos CSVs e criar tabelas no Unity Catalog via interface gráfica |
-| 2 | **Unity Catalog** | Navegar na hierarquia catálogo → schema → tabela/volume e explorar lineage |
+| 2 | **Unity Catalog** | Navegar na hierarquia catálogo → schema → tabela e explorar lineage |
 | 3 | **SQL + AI Functions** | Escrever queries de negócio e usar `ai_gen` / `ai_classify` dentro do SQL |
 | 4 | **Lakeflow Designer** | Construir pipeline visual de dados (join, filtro, agregação, transformação) |
 | 5 | **Genie Spaces** | Fazer perguntas sobre os dados em linguagem natural (modo padrão e modo Agent) |
@@ -81,19 +46,26 @@ Repositório de apoio ao workshop para times de negócio do setor de energia el�
 | 7 | Equipamentos ativos sem manutenção há mais de 1 ano |
 | 8 | `ai_gen` — resumo executivo de cada cliente gerado por IA |
 | 9 | `ai_classify` — prioridade de manutenção classificada por IA |
-| 10–11 | Criação de tabelas a partir de arquivos CSV/XLS no Volume |
+| 10–11 | Criação de tabelas via `CREATE TABLE` a partir de arquivos CSV/XLS (alternativa ao upload manual) |
 
 ---
 
 ## Pasta `dados/`
 
-Contém os arquivos CSV pré-gerados pelo Notebook 1, prontos para upload manual no Databricks via interface gráfica (Módulo 1 do workshop).
+Contém os arquivos CSV do dataset de energia, prontos para upload manual no Databricks via interface gráfica (Módulo 1 do workshop).
 
 | Arquivo | Tabela correspondente | Descrição |
 |---|---|---|
 | `clientes.csv` | `clientes` | Cadastro de clientes |
 | `consumo.csv` | `consumo` | Histórico mensal de consumo e faturamento |
 | `instalacoes.csv` | `instalacoes` | Equipamentos elétricos instalados por cliente |
+
+### Características dos dados
+
+- **200 clientes** divididos entre Residencial (55%), Comercial (30%) e Industrial (15%)
+- Distribuídos em **20 cidades brasileiras**
+- **Histórico de consumo** com sazonalidade (verão = maior consumo) e tarifas diferenciadas por tensão
+- **Equipamentos** com variação de quantidade por porte do cliente (1 para residencial, até 5 para industrial)
 
 ---
 
