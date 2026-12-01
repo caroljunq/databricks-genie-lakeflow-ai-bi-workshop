@@ -46,8 +46,6 @@ Repositório de apoio ao workshop para times de negócio do setor de energia el�
 | 7 | Equipamentos ativos sem manutenção há mais de 1 ano |
 | 8 | `ai_gen` — resumo executivo de cada cliente gerado por IA |
 | 9 | `ai_classify` — prioridade de manutenção classificada por IA |
-| 10–11 | Criação de tabelas via `CREATE TABLE` a partir de arquivos CSV/XLS (alternativa ao upload manual) |
-
 ---
 
 ## Pasta `dados/`
